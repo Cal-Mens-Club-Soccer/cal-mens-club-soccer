@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cal Men's Club Soccer</title>
+<meta name="claude:search" content="Website for Cal Men's Club Soccer at UC Berkeley, in Berkeley blue and California gold, organized in tabs. Tabs cover an overview with the team's intro video and highlights, the season schedule, board and roster, tryouts, alumni by year, sponsor packages with a Venmo donation link, and contact details. Similar to a college athletics team site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Proportions follow the golden ratio: phi = 1.618.
+   Type scale: 16.5px body x phi = 26.7px (h3) x phi = 43.2px (h2) x phi = 69.9px (h1).
+   Spacing scale: 10 / 16 / 26 / 42 / 68 / 110px (each step x phi).
+   Split layouts use 1.618fr : 1fr columns; photo frames use phi:1 or 1:phi.
+   Each photo's object-position is its measured focal point (faces + detail density),
+   so the subject stays in frame at any crop. */
+:root{color-scheme:light dark;
+--s1:10px;--s2:16px;--s3:26px;--s4:42px;--s5:68px;--s6:110px;
+--blue:#003262;--deep:#001a3a;--gold:#FDB515;--gold2:#ffd56b;
+--bg:light-dark(#ffffff,#00142e);--alt:light-dark(#f3f5f9,#001d40);--ink:light-dark(#0b1b33,#eef2f8);--soft:light-dark(#4a5a72,#a9b7cc);
+--card:light-dark(#ffffff,#002550);--line:light-dark(#dde3ec,#123a6b);--head:light-dark(#003262,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.618 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;color:var(--head)}
+h1{font-size:clamp(40px,5.6vw,70px);font-weight:800}
+h2{font-size:clamp(34px,4.2vw,43px);font-weight:800}
+h3{font-size:26.7px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(var(--s4),6vw,var(--s6));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--alt)}
+.gold{background:var(--gold);color:var(--deep)}.gold h2,.gold h3{color:var(--deep)}
+.lede{font-size:19px;color:var(--soft);max-width:58ch;margin-top:var(--s2)}
+.phead .lede{color:#c9d6ea}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.g{background:var(--gold);color:var(--deep)}.btn.g:hover{background:var(--gold2)}
+.btn.n{background:var(--blue);color:#fff}.btn.n:hover{background:var(--deep)}
+.btn.o{border-color:currentColor;background:transparent}
+.btn[aria-disabled=true]{opacity:.7;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.note{font-size:14.5px;color:var(--soft);margin-top:var(--s3)}
+
+/* header + tabs */
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:3px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:var(--s3);padding:8px max(5vw,16px)}
+header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+header .brand img{height:42px;width:auto}
+header .brand span{font:700 20px "Barlow Condensed",sans-serif}
+nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:12px 14px;font-weight:600;font-size:15.5px;color:#dbe4f2;border-bottom:3px solid transparent}
+nav a:hover{color:var(--gold)}
+nav a[aria-current=page]{color:var(--gold);border-bottom-color:var(--gold)}
+@media(max-width:1000px){header .wrap{flex-wrap:wrap;gap:0;padding-bottom:0}nav{margin-left:0;width:100%}}
+[data-tab]{display:none}
+[data-tab].on{display:block}
+@media(prefers-reduced-motion:no-preference){[data-tab].on{animation:fade .35s ease}@keyframes fade{from{opacity:0}to{opacity:1}}}
+
+/* tab page header: golden split, text 1.618 : photo 1 */
+.phead{background:var(--deep);color:#fff}
+.phead .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:clamp(var(--s3),5vw,var(--s5));align-items:center}
+.phead h1{color:#fff}
+.phead figure{margin:0;aspect-ratio:1.618/1;border-radius:18px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 26px 42px rgba(0,0,0,.4)}
+.phead figure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.phead .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* overview hero */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/campanile-field.jpg) 52% 62%/cover;opacity:.28}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--deep) 38.2%,rgba(0,26,58,.55))}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:clamp(var(--s3),5vw,var(--s5));align-items:center}
+.hero .mark{width:min(300px,61.8%);margin-bottom:var(--s3)}
+.hero h1{color:#fff}
+.hero p{font-size:19px;color:#d4deee;margin:var(--s2) 0 var(--s3)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.vid{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:988/1280;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);border:3px solid var(--gold);background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:rgba(0,26,58,.85);color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+.record{display:inline-flex;align-items:center;gap:14px;margin-top:var(--s4);padding:12px 20px 12px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(253,181,21,.5)}
+.record b{font:800 42px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.record small{display:block;font-size:14px;color:#c9d6ea;line-height:1.3}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.vid{width:min(100%,340px)}}
+
+/* highlights */
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;margin-top:var(--s4);background:rgba(0,26,58,.25);border-radius:18px;overflow:hidden}
+.hl div{background:var(--gold);padding:var(--s3)}
+.hl b{display:block;font:800 clamp(52px,7vw,70px)/.95 "Barlow Condensed",sans-serif;color:var(--deep)}
+.hl .wd{font-size:clamp(40px,4.6vw,56px);padding-block:8px 6px}
+.hl span{display:block;font-weight:600;font-size:17px;margin-top:8px}
+.hl em{font-style:normal;display:block;font-size:14.5px;opacity:.8}
+
+/* about: golden rectangle mosaic. A square on the left; the 0.618 strip beside it splits again at phi */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:clamp(var(--s3),5vw,var(--s5));align-items:center}
+.golden{display:grid;grid-template-columns:1fr .618fr;grid-template-rows:.618fr .382fr;gap:10px;aspect-ratio:1.618/1}
+.golden img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.golden img:first-child{grid-row:span 2}
+.facts{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:var(--s2) 0 0}
+.facts li{padding:8px 14px;border-radius:999px;background:var(--alt);border:1px solid var(--line);font-weight:600;font-size:15px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+
+/* action strip: portrait frames at 1:phi */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip img{aspect-ratio:1/1.618;width:100%;object-fit:cover;border-radius:14px;scroll-snap-align:start}
+
+/* schedule */
+.scorebox{display:flex;gap:2px;border-radius:16px;overflow:hidden;flex-wrap:wrap;max-width:520px;margin-top:var(--s3)}
+.scorebox div{background:rgba(255,255,255,.08);color:#fff;padding:var(--s2) var(--s3);text-align:center;flex:1 1 90px}
+.scorebox b{display:block;font:800 56px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.scorebox span{font-size:14px;color:#c9d6ea}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600;background:var(--alt)}
+.empty td{padding:var(--s4) 18px;text-align:center;color:var(--soft)}
+.empty strong{display:block;color:var(--head);font:700 26.7px "Barlow Condensed",sans-serif;margin-bottom:4px}
+
+/* board & roster */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--s2);margin:var(--s3) 0 var(--s5)}
+.person{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ph{aspect-ratio:1/1.236;overflow:hidden;background:linear-gradient(160deg,var(--blue),var(--deep));display:grid;place-items:center;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph b{font:800 68px "Barlow Condensed",sans-serif;color:var(--gold)}
+.ph i{position:absolute;bottom:10px;left:12px;font-style:normal;font-size:13px;color:#b8c7de}
+.person .t{padding:14px 16px 18px}
+.role{display:inline-block;background:var(--gold);color:var(--deep);font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.person h3{font-size:24px}
+.no{color:var(--gold);font-weight:800}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:var(--s2) 0 var(--s3)}
+.filters button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:12px}
+.pl{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:800 22px "Barlow Condensed",sans-serif;color:var(--gold)}
+.pl h3{font-size:21px}
+.pl p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.pos{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pos span{font-size:13px;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--alt);border:1px solid var(--line);color:var(--head)}
+
+/* tryouts */
+.try{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:clamp(var(--s3),4vw,var(--s5));align-items:start}
+.sess{display:grid;gap:12px}
+.ses{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s2);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.date{background:var(--blue);color:#fff;border-radius:12px;text-align:center;padding:8px 4px}
+.date small{display:block;font-weight:700;font-size:13px;color:#c9d6ea}
+.date b{display:block;font:800 42px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.ses h3{font-size:22px}
+.ses p{margin:2px 0 0;color:var(--soft);font-size:15.5px}
+.tent{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--gold);padding:1px 8px;border-radius:6px;margin-left:6px;vertical-align:middle;font-family:Barlow,sans-serif}
+.know{background:var(--alt);border:1px solid var(--line);border-radius:18px;padding:var(--s3)}
+.know ul{list-style:none;padding:0;margin:var(--s2) 0 var(--s3);display:grid;gap:10px}
+.know li{padding-left:22px;position:relative}
+.know li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+@media(max-width:820px){.try{grid-template-columns:minmax(0,1fr)}}
+
+/* alumni */
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:var(--s3)}
+.term h3{font-size:30px;margin-bottom:4px}
+.term .ct{color:var(--soft);font-size:14.5px;margin-bottom:12px}
+.al{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.al b{font-weight:600;font-size:17px}
+.al span{font-size:14.5px;color:var(--soft)}
+.al .job{color:var(--head);font-weight:600}
+
+/* sponsors */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:var(--s4);align-items:stretch}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:var(--s3);display:flex;flex-direction:column}
+.tier.top{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tier.top h3,.tier.top .amt{color:#fff}
+.tier .amt{font:800 62px/1 "Barlow Condensed",sans-serif;color:var(--head);margin:10px 0 4px}
+.tier .amt small{font-size:20px;font-weight:600;opacity:.7}
+.tier .who{font-size:15px;opacity:.8;margin-bottom:var(--s2)}
+.tier ul{list-style:none;padding:0;margin:0 0 var(--s3);display:grid;gap:8px;flex:1}
+.tier li{padding-left:26px;position:relative;font-size:15.5px}
+.tier li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+.tier .tag{align-self:flex-start;background:var(--gold);color:var(--deep);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.donate{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--s3);align-items:center;background:var(--gold);color:var(--deep);border-radius:22px;padding:clamp(22px,4vw,var(--s4))}
+.donate h3{font-size:clamp(30px,4vw,43px);color:var(--deep)}
+.donate p{margin:8px 0 0}
+.donate .btn{justify-self:end}
+@media(max-width:700px){.donate{grid-template-columns:minmax(0,1fr)}.donate .btn{justify-self:start}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:var(--s3);text-decoration:none;display:block}
+.cc:hover{border-color:var(--gold)}
+.cc small{display:block;color:var(--soft);font-size:14px}
+.cc b{display:block;font:700 26.7px "Barlow Condensed",sans-serif;color:var(--head);overflow-wrap:anywhere}
+.cc svg{width:30px;height:30px;margin-bottom:10px;color:var(--gold)}
+
+footer{background:var(--deep);color:#b8c7de;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:space-between;align-items:center}
+footer img{height:56px;width:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#overview"><img src="img/wordmark-gold.png" alt="Cal Men's Club Soccer logo"><span>Men's Club Soccer</span></a>
+    <nav id="nav" aria-label="Site tabs">
+      <a href="#overview">Overview</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#team">Board &amp; Roster</a>
+      <a href="#tryouts">Tryouts</a>
+      <a href="#alumni">Alumni</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1. OVERVIEW ============ -->
+<div data-tab="overview" id="overview">
+  <section class="hero band">
+    <div class="wrap">
+      <div>
+        <img class="mark" src="img/wordmark-gold.png" alt="Cal Men's Club Soccer">
+        <h1>UC Berkeley's student-run competitive soccer team</h1>
+        <p>Self-coached, student-led, and playing the best club programs on the West Coast. Reigning NorCal League champions.</p>
+        <div class="cta">
+          <a class="btn g" href="#tryouts">Tryout info</a>
+          <a class="btn o" href="#sponsors">Support the team</a>
+        </div>
+        <div class="record"><b>5-1-1</b><small>Current season record<br>Wins, losses, ties</small></div>
+      </div>
+      <div class="vid">
+        <video id="intro" src="video/intro.mp4" poster="video/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cal Men's Club Soccer introduction video"></video>
+        <button id="snd" type="button" aria-pressed="false">Sound on</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gold">
+    <div class="wrap">
+      <h2>2025–26 highlights</h2>
+      <div class="hl">
+        <div><b class="wd">Champions</b><span>USCCS NorCal League</span><em>2025–2026 season</em></div>
+        <div><b>#15</b><span>Peak national ranking</span><em>Among club programs nationwide</em></div>
+        <div><b>#5</b><span>Peak West Region ranking</span><em>Western region</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap about">
+      <div>
+        <h2>About the club</h2>
+        <p class="lede">Cal Men's Club Soccer is a student-led, self-coached competitive team at UC Berkeley.</p>
+        <p>Our players come with high school, club and college experience, and we compete against schools across California and the West Coast, including Stanford, UCLA and Cal Poly SLO. The club has two club national championships to its name, including the 2014 NIRSA Open National Championship.</p>
+        <p>We play two competitive seasons a year, in the fall and the spring, and we're proud to represent the Blue and Gold on and off the pitch.</p>
+        <ul class="facts">
+          <li>Student-led and self-coached</li>
+          <li>Fall and spring seasons</li>
+          <li>2014 NIRSA Open National Champions</li>
+        </ul>
+      </div>
+      <div class="golden">
+        <img src="img/team-hills.jpg" alt="Team photo on the field below the Berkeley hills" style="object-position:50% 62%">
+        <img src="img/celebrate-wall.jpg" alt="Players celebrating in front of the Cal wall" style="object-position:55% 48%">
+        <img src="img/huddle-close.jpg" alt="Players in a huddle" style="object-position:51% 41%">
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2 style="margin-bottom:var(--s3)">On the pitch</h2>
+      <div class="strip">
+        <img src="img/juggle.jpg" alt="Player juggling the ball on his head" style="object-position:51% 45%" loading="lazy">
+        <img src="img/goal-celebration.jpg" alt="Player celebrating a goal" style="object-position:63% 33%" loading="lazy">
+        <img src="img/header-ball.jpg" alt="Player watching a high ball in front of the Cal wall" style="object-position:45% 50%" loading="lazy">
+        <img src="img/celebrate-duo.jpg" alt="Two players celebrating together" style="object-position:60% 40%" loading="lazy">
+        <img src="img/on-the-ball.jpg" alt="Player dribbling on the turf" style="object-position:46% 58%" loading="lazy">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 2. SCHEDULE ============ -->
+<div data-tab="schedule" id="schedule">
+  <section class="phead band">
+    <div class="wrap">
+      <div>
+        <h1>Spring 2027 schedule</h1>
+        <p class="lede">Season record</p>
+        <div class="scorebox">
+          <div><b>0</b><span>Wins</span></div>
+          <div><b>0</b><span>Losses</span></div>
+          <div><b>0</b><span>Ties</span></div>
+        </div>
+      </div>
+      <figure><img src="img/sideline-tent.jpg" alt="Players on the sideline under the team tent" style="object-position:50% 49%"></figure>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Date</th><th>Opponent</th><th>Location</th><th>Result</th></tr></thead>
+          <tbody id="games"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 3. BOARD & ROSTER ============ -->
+<div data-tab="team" id="team">
+  <section class="phead band">
+    <div class="wrap">
+      <div>
+        <h1>Board and roster</h1>
+        <p class="lede">The students who run the club, and the 21 players who wear the Blue and Gold this season.</p>
+      </div>
+      <figure><img src="img/team-lineup.jpg" alt="Team lined up arm in arm before a match" style="object-position:51% 45%"></figure>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Executive board</h2>
+      <div class="board" id="board"></div>
+
+      <h2>2026–27 roster</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter by position">
+        <button type="button" id="f-all" data-g="all" aria-pressed="true">All</button>
+        <button type="button" id="f-gk" data-g="GK" aria-pressed="false">Goalkeepers</button>
+        <button type="button" id="f-def" data-g="DEF" aria-pressed="false">Defenders</button>
+        <button type="button" id="f-mid" data-g="MID" aria-pressed="false">Midfielders</button>
+        <button type="button" id="f-fwd" data-g="FWD" aria-pressed="false">Forwards</button>
+      </div>
+      <div class="roster" id="players"></div>
+      <p class="note">Player photos, majors, high schools and short bios are coming soon.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 4. TRYOUTS ============ -->
+<div data-tab="tryouts" id="tryouts">
+  <section class="phead band">
+    <div class="wrap">
+      <div>
+        <h1>Tryouts</h1>
+        <p class="lede">Open to all UC Berkeley students. Dates are to be determined and will be announced here and on Instagram.</p>
+        <span class="btn g" aria-disabled="true">Sign-up form coming soon</span>
+      </div>
+      <figure><img src="img/team-huddle.jpg" alt="The team gathered in a huddle on the field" style="object-position:55% 42%"></figure>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap try">
+      <div class="sess" id="sessions"></div>
+      <div class="know">
+        <h3>What to know</h3>
+        <ul>
+          <li>Bring cleats, shin guards, a soccer ball, water, and both a light and a dark shirt.</li>
+          <li>Arrive 15 minutes early to check in and warm up.</li>
+        </ul>
+        <a class="btn n" href="#contact">Questions? Contact us</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 5. ALUMNI ============ -->
+<div data-tab="alumni" id="alumni">
+  <section class="phead band">
+    <div class="wrap">
+      <div>
+        <h1>Alumni</h1>
+        <p class="lede">Once a Bear, always a Bear. Our graduates, by the semester they finished.</p>
+      </div>
+      <figure><img src="img/team-row.jpg" alt="The team standing together on the field" style="object-position:51% 59%"></figure>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="terms" id="terms"></div>
+      <p class="note">Alumni, send us your current role and how you'd like to be reached at calmensclubsoc@gmail.com.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 6. SPONSORS ============ -->
+<div data-tab="sponsors" id="sponsors">
+  <section class="phead band">
+    <div class="wrap">
+      <div>
+        <h1>Sponsors and donations</h1>
+        <p class="lede">We're fully student-run. Every dollar goes to tournament travel, field time, referees and kits.</p>
+      </div>
+      <figure><img src="img/crowd-dribble.jpg" alt="Player on the ball in front of a crowd of supporters" style="object-position:52% 47%"></figure>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="donate">
+        <div>
+          <h3>Donate on Venmo</h3>
+          <p>Any amount helps. Send it to <b>@calmensclubsoc</b>.</p>
+        </div>
+        <a class="btn n" href="https://venmo.com/u/calmensclubsoc">Open Venmo</a>
+      </div>
+      <div class="tiers" id="tiers"></div>
+      <p class="note">Packages are a starting point and can be tailored. Email calmensclubsoc@gmail.com to become a sponsor.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 7. CONTACT ============ -->
+<div data-tab="contact" id="contact">
+  <section class="phead band">
+    <div class="wrap">
+      <div>
+        <h1>Contact us</h1>
+        <p class="lede">Questions about tryouts, games or sponsorship? Get in touch.</p>
+      </div>
+      <figure><img src="img/celebrate-run.jpg" alt="Players celebrating in front of the Cal wall" style="object-position:46% 54%"></figure>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap contact">
+      <a class="cc" href="https://www.instagram.com/calmclubsoc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <small>Instagram</small><b>@calmclubsoc</b>
+      </a>
+      <a class="cc" href="mailto:calmensclubsoc@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <small>Email</small><b>calmensclubsoc@gmail.com</b>
+      </a>
+      <a class="cc" href="https://venmo.com/u/calmensclubsoc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+        <small>Venmo</small><b>@calmensclubsoc</b>
+      </a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <img src="img/wordmark-gold.png" alt="Cal Men's Club Soccer">
+    <span>Cal Men's Club Soccer · University of California, Berkeley · Go Bears</span>
+  </div>
+</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini = n => n.replace(/\(.*?\)/g,'').split(' ').filter(Boolean).map(w => w[0]).slice(0,2).join('');
+
+// Tabs, routed on the URL hash
+const tabs = [...document.querySelectorAll('[data-tab]')];
+const links = [...document.querySelectorAll('#nav a')];
+const v = document.getElementById('intro');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show = () => {
+  const id = location.hash.slice(1);
+  const t = tabs.some(x => x.dataset.tab === id) ? id : 'overview';
+  tabs.forEach(x => x.classList.toggle('on', x.dataset.tab === t));
+  links.forEach(a => a.getAttribute('href') === '#'+t ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if (t !== 'overview') v.pause(); else if (!still) v.play().catch(() => {});
+  scrollTo(0,0);
+  const cur = document.querySelector('#nav [aria-current]'), nv = document.getElementById('nav');
+  if (cur) nv.scrollLeft = cur.offsetLeft - (nv.clientWidth - cur.offsetWidth) / 2;
+};
+addEventListener('hashchange', show);
+
+// Schedule: add games here as {d:'Sat, Feb 6', o:'Stanford', l:'Home', r:''}
+const games = [];
+document.getElementById('games').innerHTML = games.length
+  ? games.map(g => `<tr><td>${esc(g.d)}</td><td>${esc(g.o)}</td><td>${esc(g.l)}</td><td>${esc(g.r||'Upcoming')}</td></tr>`).join('')
+  : `<tr class="empty"><td colspan="4"><strong>Schedule coming soon</strong>Spring 2027 fixtures will be posted here once the league releases them.</td></tr>`;
+
+// Board
+const board = [
+  // [role, name, jersey number, photo, crop position]. Photos are pre-cropped to 1:1.236 with the face box at 30% of the frame width and eyes on one line, 28% down
+  ['President','Cole Dickerson','6','board-cole-dickerson.jpg?v=2','50% 50%'],
+  ['Vice President','Jacob Cunanan','21','board-jacob-cunanan.jpg?v=2','50% 50%'],
+  ['Secretary','Jacob Davis','1','board-jacob-davis.jpg?v=2','50% 50%'],
+  ['Treasurer','Max Bedolla','7','board-max-bedolla.jpg?v=3','50% 50%'],
+  ['Social Chair','Matteo Gacina','13','board-matteo-gacina.jpg?v=3','50% 50%']];
+document.getElementById('board').innerHTML = board.map(([r,n,no,img,pos]) =>
+  `<div class="person"><div class="ph">${img?`<img src="img/${esc(img)}" alt="${esc(n)}" style="object-position:${esc(pos)}">`:`<b>${esc(ini(n))}</b><i>Photo coming soon</i>`}</div><div class="t"><span class="role">${esc(r)}</span><h3>${esc(n)}${no?` <span class="no">#${esc(no)}</span>`:''}</h3></div></div>`).join('');
+
+// Roster
+const roster = [
+  ['Cole Dickerson','Junior','LB/CDM'],['Jacob Cunanan','Sophomore','RW/LW'],['Aiden Reyes','Sophomore','CM/LW'],
+  ['Andrew Choy','Junior','CM'],['Carver Jensen','Junior','LW'],['Charlie Keagle','Senior','CB'],
+  ['Christopher Diaz','Sophomore','RW/LW'],['Endric Lotsch','Freshman','CB/RB'],['Ian Murdoch','Senior','CAM/LW'],
+  ['Hugo (Ike) Gebhard','Sophomore','CB'],['Jacob Davis','Junior','GK'],['Joe Izaki','International','CM'],
+  ['Leo Grandmaison','Freshman','RB/CM'],['Liam Tzortzis','Junior','RB/CB'],['Logan Kimura','Senior','CAM'],
+  ['Matteo Gacina','Sophomore','GK'],['Max Bedolla','Sophomore','CAM/LW'],['Nicolas Cano Luengo','Sophomore','CAM/ST'],
+  ['Noé Aubanel','Senior','CDM/CB'],['Samuel Morrison','Sophomore','CM'],['Ali Younis','Junior','LW/ST']];
+const grp = {GK:'GK',CB:'DEF',LB:'DEF',RB:'DEF',CDM:'MID',CM:'MID',CAM:'MID',LW:'FWD',RW:'FWD',ST:'FWD'};
+const players = roster.map(([n,y,p]) => ({n,y,p:p.split('/'),g:new Set(p.split('/').map(x => grp[x]))}));
+const list = document.getElementById('players');
+const draw = g => list.innerHTML = players.filter(x => g==='all' || x.g.has(g)).map(x =>
+  `<div class="pl"><div class="av">${esc(ini(x.n))}</div><div><h3>${esc(x.n)}</h3><p>${esc(x.y)}</p><div class="pos">${x.p.map(q=>`<span>${esc(q)}</span>`).join('')}</div></div></div>`).join('');
+draw('all');
+const fb = document.querySelectorAll('#filters button');
+fb.forEach(b => b.addEventListener('click', () => { fb.forEach(o => o.setAttribute('aria-pressed', o===b)); draw(b.dataset.g); }));
+addEventListener('claude:export', e => e.detail.setRows('#players', players.map(x => ({Name:x.n, Year:x.y, Positions:x.p.join('/')}))));
+
+// Tryouts (tentative)
+const sessions = [
+  ['Spring','TBD','2027','Spring 2027 tryout, day 1','Date and time TBD · Clark Kerr Campus field (tentative)'],
+  ['Spring','TBD','2027','Spring 2027 tryout, day 2','Date and time TBD · Clark Kerr Campus field (tentative)'],
+  ['Spring','TBD','2027','Callbacks','Invite only · date and location TBD'],
+  ['Fall','TBD','2027','Fall 2027 tryouts','Date and location TBD']];
+document.getElementById('sessions').innerHTML = sessions.map(([a,b,c,t,d]) =>
+  `<div class="ses"><div class="date"><small>${esc(a)}</small><b>${esc(b)}</b><small>${esc(c)}</small></div><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join('');
+
+// Alumni: [name, job, contact]
+const alumni = [
+  ['Fall 2026', [['Edan Gortzak','Mercor',''],['Julian Gonzalez','','']]],
+  ['Spring 2026', [['Jackson Miller','',''],['Ege Goktekin','',''],['Ian Work','',''],['Kian Hekmatnejad','',''],['Josh Severin','',''],['Timothy Rebafka','','']]],
+  ['Fall 2025', [['Amit Hod','','']]]];
+document.getElementById('terms').innerHTML = alumni.map(([t,ps]) =>
+  `<div class="term"><h3>${esc(t)}</h3><div class="ct">${ps.length} ${ps.length===1?'graduate':'graduates'}</div>${ps.map(([n,j,c]) =>
+    `<div class="al"><b>${esc(n)}</b><span>${j?`<span class="job">${esc(j)}</span>`:'Role to be added'}${c?` · ${esc(c)}`:''}</span></div>`).join('')}</div>`).join('');
+
+// Sponsor tiers
+const tiers = [
+  {n:'Blue & Gold Supporter',a:500,w:'For local businesses and families',p:[
+    'Logo and link on our website sponsors tab','Thank-you post on Instagram','Name on our season-end sponsor graphic','Signed team photo']},
+  {n:'Campanile Partner',a:1000,w:'Our most popular package',tag:'Most popular',p:[
+    'Everything in Blue & Gold Supporter','Larger logo placement on the website','Mentioned in home matchday announcements','Two dedicated Instagram features a season']},
+  {n:'Golden Bear Champion',a:1500,w:'Premier partner for the season',top:1,p:[
+    'Everything in Campanile Partner','Your logo on our jerseys (back or sleeve)','Player of the Match award named after you','Framed team jersey and photo']}];
+document.getElementById('tiers').innerHTML = tiers.map(t =>
+  `<div class="tier${t.top?' top':''}">${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}<h3>${esc(t.n)}</h3><div class="amt">$${t.a.toLocaleString('en-US')}<small> / season</small></div><div class="who">${esc(t.w)}</div><ul>${t.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${t.top?'g':'n'}" href="mailto:calmensclubsoc@gmail.com?subject=${encodeURIComponent(t.n+' sponsorship')}">Become a sponsor</a></div>`).join('');
+
+// Video sound toggle
+const sb = document.getElementById('snd');
+sb.addEventListener('click', () => {
+  v.muted = !v.muted;
+  if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
+  sb.textContent = v.muted ? 'Sound on' : 'Mute';
+  sb.setAttribute('aria-pressed', !v.muted);
+});
+if (still) v.removeAttribute('autoplay');
+
+show();
+}
+</script>
+</body>
+</html>
