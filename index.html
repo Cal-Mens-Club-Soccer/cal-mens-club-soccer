@@ -164,7 +164,7 @@ th{font-size:14px;color:var(--soft);font-weight:600;background:var(--alt)}
 .al{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
 .al b{font-weight:600;font-size:17px}
 .al span{font-size:14.5px;color:var(--soft)}
-.al .job{color:var(--head);font-weight:600}
+.al .job{color:var(--head);font-weight:400}
 
 /* sponsors */
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:var(--s4);align-items:stretch}
@@ -519,12 +519,12 @@ document.getElementById('sessions').innerHTML = sessions.map(([a,b,c,t,d]) =>
 
 // Alumni: [name, job, contact]
 const alumni = [
-  ['Fall 2026', [['Edan Gortzak','Mercor',''],['Julian Gonzalez','','']]],
-  ['Spring 2026', [['Jackson Miller','',''],['Ege Goktekin','',''],['Ian Work','',''],['Kian Hekmatnejad','',''],['Josh Severin','',''],['Timothy Rebafka','','']]],
+  ['Fall 2026', [['Edan Gortzak','Technical Staff, Mercor',''],['Julian Gonzalez','','']]],
+  ['Spring 2026', [['Jackson Miller','',''],['Ege Goktekin','',''],['Ian Work','',''],['Kian Hekmatnejad','',''],['Josh Severin','Strategic Projects Associate, Mercor',''],['Timothy Rebafka','Investment Banking Intern, IEG','']]],
   ['Fall 2025', [['Amit Hod','','']]]];
 document.getElementById('terms').innerHTML = alumni.map(([t,ps]) =>
   `<div class="term"><h3>${esc(t)}</h3><div class="ct">${ps.length} ${ps.length===1?'graduate':'graduates'}</div>${ps.map(([n,j,c]) =>
-    `<div class="al"><b>${esc(n)}</b><span>${j?`<span class="job">${esc(j)}</span>`:'Role to be added'}${c?` · ${esc(c)}`:''}</span></div>`).join('')}</div>`).join('');
+    `<div class="al"><b>${esc(n)}</b>${j||c?`<span>${j?`<span class="job">${esc(j)}</span>`:''}${j&&c?' · ':''}${c?esc(c):''}</span>`:''}</div>`).join('')}</div>`).join('');
 
 // Sponsor tiers
 const tiers = [
